@@ -225,6 +225,22 @@ textarea:focus-visible,input:focus-visible,select:focus-visible{border-color:var
   .addrow select{flex:1}
   .addrow .btn{flex:1}
 }
+/* Long notes must never widen the page: grid children may shrink, text wraps */
+.grid4>*,.grid2>*,.fields>*,.jgrid>*{min-width:0}
+.jgrid>div,.fields>.field{min-width:0;max-width:100%}
+.grid4,.grid2,.fields,.jgrid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.jgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.fields,.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+textarea{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.entries{max-width:100%}
+.entry .eb p{overflow-wrap:anywhere}
+.entry .eh{min-width:0;overflow:hidden}
+.entry .ep{max-width:100%}
+@media(max-width:860px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.fields,.jgrid{grid-template-columns:minmax(0,1fr)}
+}
 .edh h2{margin:0}
 .dlg.ed p{margin:0 0 6px;font-size:13px}
 </style>
